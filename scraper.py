@@ -1,6 +1,7 @@
 #import libraries for program
 import requests
 from bs4 import BeautifulSoup
+from pathlib import Path
 
 # global variables for scraping web page
 URL = 'https://www.imdb.com/chart/top/'
@@ -9,6 +10,7 @@ headers = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64; rv:137.0) Gecko/201001
 page = requests.get(URL, headers=headers)
 soup = BeautifulSoup(page.content, 'html.parser')
 movieArray = []
+filePath = Path('./movieList.txt')
 
 def createMovieArray(movie):
     movieArray.append(movie)
@@ -19,7 +21,12 @@ def getMovies():
         createMovieArray(title.get_text())
     
 def readFile():
-    print('Reading File')
+    if filePath.exists():
+        print('Reading file...')
+        with open('./movieList.txt') as f:
+            print(f.read())
+    else:
+        print('The file movieList does not exits! Could not read from it.')
 
 def writeFile():
     print('Writing File')
@@ -40,7 +47,5 @@ def initProgram():
         print('Invalid Input!')
         initProgram()
 
-initProgram() 
-getMovies()
-print(movieArray)
+initProgram()
       
