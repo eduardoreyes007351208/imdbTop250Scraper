@@ -22,14 +22,21 @@ def getMovies():
     
 def readFile():
     if filePath.exists():
-        print('Reading file...')
+        print('Reading file...\n')
         with open('./movieList.txt') as f:
             print(f.read())
     else:
-        print('The file movieList does not exits! Could not read from it.')
+        print('The file movieList does not exits! Could not read from it.\n')
+        initProgram()
 
 def writeFile():
     print('Writing File')
+    getMovies()
+    print(movieArray)
+    for movie in movieArray:
+        with open('movieList.txt', 'a') as f:
+            f.write(movie)
+    initProgram()
     
 def quitProgram():
     print('Goodbye!')
@@ -44,7 +51,7 @@ def initProgram():
     elif userInput == 'q':
         quitProgram()
     else:
-        print('Invalid Input!')
+        print('Invalid Input!\n')
         initProgram()
 
 initProgram()
