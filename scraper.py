@@ -10,5 +10,16 @@ headers = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64; rv:137.0) Gecko/201001
 page = requests.get(URL, headers=headers)
 
 soup = BeautifulSoup(page.content, 'html.parser')
+movieArray = []
 
-print(soup.prettify())
+def createMovieArray(movie):
+    movieArray.append(movie)
+  
+def getMovies():
+    titles = soup.find_all('h3', class_='ipc-title__text')
+    for title in titles:
+        createMovieArray(title.get_text())
+    
+getMovies()
+print(movieArray)
+      
