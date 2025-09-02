@@ -25,12 +25,13 @@ def readFile():
         print('Reading file...\n')
         with open('./movieList.txt') as f:
             print(f.read())
+        initProgram()
     else:
         print('The file movieList does not exits! Could not read from it.\n')
         initProgram()
 
 def writeFile():
-    print('Writing File')
+    print('Writing File...')
     getMovies()
     if filePath.exists():
         with open('movieList.txt', 'w') as f:
@@ -42,6 +43,7 @@ def writeFile():
         for movie in movieArray:
             with open('movieList.txt', 'a') as f:
                 f.write(f"{movie}\n")
+    print('Writing Complete!')
     initProgram()
     
 def quitProgram():
