@@ -32,10 +32,16 @@ def readFile():
 def writeFile():
     print('Writing File')
     getMovies()
-    print(movieArray)
-    for movie in movieArray:
-        with open('movieList.txt', 'a') as f:
-            f.write(movie)
+    if filePath.exists():
+        with open('movieList.txt', 'w') as f:
+            f.write('')
+        for movie in movieArray:
+            with open('movieList.txt', 'a') as f:
+                f.write(f"{movie}\n")
+    else:
+        for movie in movieArray:
+            with open('movieList.txt', 'a') as f:
+                f.write(f"{movie}\n")
     initProgram()
     
 def quitProgram():
