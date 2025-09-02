@@ -6,7 +6,6 @@ from pathlib import Path
 # global variables for scraping web page
 URL = 'https://www.imdb.com/chart/top/'
 headers = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64; rv:137.0) Gecko/20100101 Firefox/137.0'}
-
 page = requests.get(URL, headers=headers)
 soup = BeautifulSoup(page.content, 'html.parser')
 movieArray = []
@@ -33,16 +32,13 @@ def readFile():
 def writeFile():
     print('Writing File...')
     getMovies()
-    if filePath.exists():
-        with open('movieList.txt', 'w') as f:
-            f.write('')
-        for movie in movieArray:
-            with open('movieList.txt', 'a') as f:
-                f.write(f"{movie}\n")
-    else:
-        for movie in movieArray:
-            with open('movieList.txt', 'a') as f:
-                f.write(f"{movie}\n")
+    
+    with open('movieList.txt', 'w') as f:
+        f.write('')
+    for movie in movieArray:
+        with open('movieList.txt', 'a') as f:
+            f.write(f"{movie}\n")
+            
     print('Writing Complete!')
     initProgram()
     
