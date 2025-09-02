@@ -19,17 +19,28 @@ def getMovies():
         createMovieArray(title.get_text())
     
 def readFile():
-    print()
+    print('Reading File')
 
 def writeFile():
-    print()
+    print('Writing File')
     
 def quitProgram():
     print('Goodbye!')
 
 def initProgram():
-    userInput = input("Would you like to write to file, read from file, or quit?: ")
+    userInput = input("Would you like to write to file, read from file, or quit? (Type w, r, or q): ")
     
+    if userInput == 'w':
+        writeFile()
+    elif userInput == 'r':
+        readFile()
+    elif userInput == 'q':
+        quitProgram()
+    else:
+        print('Invalid Input!')
+        initProgram()
+
+initProgram() 
 getMovies()
 print(movieArray)
       
